@@ -1,4 +1,8 @@
+Welcome to the UFOMap wiki!
+
+Please find more information in the following wiki-pages:
 ### Setup
+* ROS Integration
 * Packages
 * Dependencies
 * Installation
