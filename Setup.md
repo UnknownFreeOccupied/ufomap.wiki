@@ -56,5 +56,4 @@ catkin build
 source ../devel/setup.bash
 ```
 
-# Data Repository
 # ROS Integration
