@@ -2,7 +2,7 @@
 UFOMap is a single package that can be built as a standalone CMake project or with Catkin for easy integration with [ROS](https://www.ros.org/).
 
 # Dependencies
-There are only two dependencies.
+There are only two dependencies. If there is a huge desire for these to be optional dependencies, we can make it happen.
 
 ### [Threading Building Blocks](https://github.com/oneapi-src/oneTBB)
 Is needed to be able to use the different [execution policies](https://en.cppreference.com/w/cpp/algorithm/execution_policy_tag_t) introduced in C++17.
