@@ -46,6 +46,10 @@ cd ~/catkin_ws/src
 
 3. Clone UFOMap using either SSH or HTTPS
 ```bash
+git clone git@github.com:UnknownFreeOccupied/ufomap.git
+```
+or 
+```bash
 git clone https://github.com/UnknownFreeOccupied/ufomap.git
 ```
 
@@ -58,3 +62,30 @@ source ../devel/setup.bash
 
 # ROS Integration
 For further ROS integration please see [ufomap_ros](https://github.com/UnknownFreeOccupied/ufomap_ros). ufomap_ros makes it possible to easily share a map between multiple nodes, convert between UFOMap types and ROS types, as well as visualizing the UFOMap in RViz.
+
+### To install it
+1. Move into your Catkin workspace
+```bash
+cd ~/catkin_ws/src
+```
+
+2. Clone ufomap_ros using either SSH or HTTPS
+```bash
+git clone git@github.com:UnknownFreeOccupied/ufomap_ros.git
+```
+or 
+```bash
+git clone https://github.com/UnknownFreeOccupied/ufomap_ros.git
+```
+
+3. Source and compile
+```bash
+source ../devel/setup.bash
+catkin build
+source ../devel/setup.bash
+```
+
+Now you should be able to use UFOMap efficiently with ROS!
+
+# Next Step
+Please see [Examples](https://github.com/UnknownFreeOccupied/ufomap/wiki#examples) for examples on how to use UFOMap.
