@@ -13,7 +13,7 @@ Please find more information in the following wiki-pages:
 * [Finding C](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#finding-c)
 * [Simple Path Planning](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#simple-path-planning)
 ### [Performance](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance)
-* [Integrator Performance](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#integrator)
+* [Integrator](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#integrator)
 * [Runtime Comparison](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#runtime-comparison)
 ### [Example Outputs](https://github.com/UnknownFreeOccupied/ufomap/wiki/Example-Outputs)
 ### [API](https://github.com/UnknownFreeOccupied/ufomap/wiki/API)
