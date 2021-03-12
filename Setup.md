@@ -57,4 +57,4 @@ source ../devel/setup.bash
 ```
 
 # ROS Integration
-For further ROS integration please see [ufomap_ros](https://github.com/UnknownFreeOccupied/ufomap_ros). `ufomap_ros` makes it possible to easily share a map between multiple nodes, convert between UFOMap types and ROS types, as well as visualizing the UFOMap in RViz.
+For further ROS integration please see [ufomap_ros](https://github.com/UnknownFreeOccupied/ufomap_ros). ufomap_ros makes it possible to easily share a map between multiple nodes, convert between UFOMap types and ROS types, as well as visualizing the UFOMap in RViz.
