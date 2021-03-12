@@ -17,11 +17,44 @@ This should be available by default in Ubuntu.
 # Installation
 Installation instruction for Ubuntu 20.04 with GNU C++ compiler version 10.2.0 as a ROS package.
 
-Make sure you have installed [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu) (`desktop-full` is recommended).
+### Prerequisites
+1. Make sure you have installed [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu) (`desktop-full` is recommended).
 
+2. It is also recommended to use [Catkin Tools](https://catkin-tools.readthedocs.io/en/latest/).
+```bash
+sudo apt install python3-catkin-tools python3-osrf-pycommon
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws
+catkin init
+catkin config --extend /opt/ros/noetic  # exchange noetic for your ros distro if necessary
+catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release
+catkin config --merge-devel
+```
+
+It is assumed that your Catkin workspace is in `~/catkin_ws`.
+
+### Installation
+1. Install system dependencies
 ```bash
 sudo apt install libtbb-dev
+```
 
+2. Move into your Catkin workspace
+```bash
+cd ~/catkin_ws/src
+```
+
+3. Clone UFOMap using either SSH or HTTPS
+```bash
+git clone https://github.com/UnknownFreeOccupied/ufomap.git
+```
+
+4. Source and compile
+```bash
+source ../devel/setup.bash
+catkin build
+source ../devel/setup.bash
+```
 
 # Data Repository
 # ROS Integration
