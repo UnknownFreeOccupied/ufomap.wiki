@@ -15,7 +15,7 @@ This is a fast compression algorithm that can be used to compress/decompress UFO
 This should be available by default in Ubuntu.
 
 # Installation
-Installation instruction for Ubuntu 20.04 with GNU C++ compiler version 10.2.0 as a ROS package.
+Installation as a ROS package instruction for Ubuntu 20.04 with GNU C++ compiler version 10.2.0 and ROS Noetic.
 
 ### Prerequisites
 1. Make sure you have installed [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu) (`desktop-full` is recommended).
