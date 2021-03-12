@@ -15,5 +15,7 @@ This is a fast compression algorithm that can be used to compress/decompress UFO
 This should be available by default in Ubuntu.
 
 # Installation
+Installation instruction for Ubuntu 20.04 with GNU C++ compiler version `10.2.0`.
+
 # Data Repository
 # ROS Integration
