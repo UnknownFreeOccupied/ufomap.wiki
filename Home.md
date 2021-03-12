@@ -2,11 +2,11 @@ Welcome to the UFOMap wiki!
 
 Please find more information in the following wiki-pages:
 ### [Setup](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup)
-* [ROS Integration](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#ros-integration)
 * [Packages](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#packages)
 * [Dependencies](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#dependencies)
 * [Installation](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#installation)
 * [Data Repository](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#data-repository)
+* [ROS Integration](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#ros-integration)
 ### [Running UFOMap](https://github.com/UnknownFreeOccupied/ufomap/wiki/Running-UFOMap)
 ### [Examples](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples)
 * [Collision Checking](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#collision-checking)
