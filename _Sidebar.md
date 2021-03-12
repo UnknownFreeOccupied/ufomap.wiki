@@ -4,7 +4,6 @@
 * [Installation](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#installation)
 * [ROS Integration](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#ros-integration)
 * [Next Step](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#next-step)
-### [Running UFOMap](https://github.com/UnknownFreeOccupied/ufomap/wiki/Running-UFOMap)
 ### [Examples](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples)
 * [Collision Checking](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#collision-checking)
 * [Finding C](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#finding-c)
