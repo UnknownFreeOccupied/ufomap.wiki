@@ -1,5 +1,5 @@
 # Packages
-UFOMap is a single package that can be built as a standalone CMake project or with Catkin for easy integration with [ROS](https://www.ros.org/).
+UFOMap is a single package that can be built as a standalone CMake project or with Catkin for easy integration with [ROS](https://www.ros.org/). It utilizes C++17 and the different execution policies, so a modern C++ compiler is required.
 
 # Dependencies
 There are only two dependencies. If there is a huge desire for these to be optional dependencies, we can make it happen.
@@ -15,7 +15,13 @@ This is a fast compression algorithm that can be used to compress/decompress UFO
 This should be available by default in Ubuntu.
 
 # Installation
-Installation instruction for Ubuntu 20.04 with GNU C++ compiler version `10.2.0`.
+Installation instruction for Ubuntu 20.04 with GNU C++ compiler version 10.2.0 as a ROS package.
+
+Make sure you have installed [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu) (`desktop-full` is recommended).
+
+```bash
+sudo apt install libtbb-dev
+
 
 # Data Repository
 # ROS Integration
