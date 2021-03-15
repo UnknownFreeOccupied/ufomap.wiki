@@ -88,11 +88,9 @@ int main(int argc, char *argv[])
   ufo::math::Pose6 frame_origin(translation, rotation);
 
   ufo::math::Vector3 sensor_origin(translation);
-
-  //
-  // Without color
-  //
-
+```
+Without color
+```cpp
   // Create a UFOMap
   ufo::map::OccupancyMap map(resolution);
 
@@ -115,6 +113,12 @@ int main(int argc, char *argv[])
 
   // Integrate point cloud into UFOMap
   map.insertPointCloudDiscrete(sensor_origin, cloud, max_range, integration_depth);
+
+  return 0;
+}
+```
+With color
+```cpp
 
   //
   // With color
@@ -141,7 +145,6 @@ int main(int argc, char *argv[])
 
   // Integrate point cloud into UFOMap
   map_colored.insertPointCloudDiscrete(sensor_origin, cloud_colored, max_range, integration_depth);
-
 
   return 0;
 }
