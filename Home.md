@@ -7,7 +7,7 @@ Please find more information in the following wiki-pages:
 * [Installation](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#installation)
 * [ROS Integration](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#ros-integration)
 * [Next Step](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#next-step)
-### [Examples](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples)
+### [Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials)
 * [Collision Checking](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#collision-checking)
 * [Finding C](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#finding-c)
 * [Simple Path Planning](https://github.com/UnknownFreeOccupied/ufomap/wiki/Examples#simple-path-planning)
