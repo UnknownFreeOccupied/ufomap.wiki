@@ -66,7 +66,7 @@ int main(int argc, char *argv[])
 // Create a colored UFOMap
 ufo::map::OccupancyMapColor map(0.1);
 
-void chatterCallback(ufomap_msgs::UFOMapStamped::ConstPtr const& msg)
+void mapCallback(ufomap_msgs::UFOMapStamped::ConstPtr const& msg)
 {
   // Convert ROS message to UFOMap
   if (ufomap_msgs::msgToUfo(msg->map, map)) {
