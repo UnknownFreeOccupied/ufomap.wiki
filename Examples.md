@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
   double resolution = 0.1;
   // Number of levels for the octree. Has to be [2, 21].
   // This determines the maximum volume that can be represented by the map
-  // 2^(depth_levels) * resolution meter in each dimension.
+  // resolution * 2^(depth_levels) meter in each dimension.
   ufo::map::DepthType depth_levels = 16; // Default: 16
   // If automatic pruning should be enabled/disabled.
   // If disabled it is possible to safely integrate and access data
