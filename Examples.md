@@ -146,6 +146,9 @@ int main(int argc, char *argv[])
   return 0;
 }
 ```
+
 # Collision Checking
+
 # Finding C
+
 # Simple Path Planning
