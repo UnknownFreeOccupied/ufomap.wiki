@@ -53,4 +53,36 @@ int main(int argc, char *argv[])
 
 # UFOMap subscriber
 ```cpp
+// We will publish colored UFOMaps in this tutorial
+#include <ufo/map/occupancy_map_color.h>
+// UFOMap ROS msg
+#include <ufomap_msgs/UFOMapStamped.h>
+// To convert between UFO and ROS
+#include <ufomap_msgs/conversions.h>
+#include <ufomap_ros/conversions.h>
+
+#include <ros/ros.h>
+
+// Create a colored UFOMap
+ufo::map::OccupancyMapColor map(0.1);
+
+void chatterCallback(ufomap_msgs::UFOMapStamped::ConstPtr const& msg)
+{
+  // Convert ROS message to UFOMap
+  if (ufomap_msgs::msgToUfo(msg->map, map)) {
+    // Conversion was successful
+  }
+}
+
+int main(int argc, char *argv[])
+{
+  ros::init(argc, argv, "ufomap_subscriber");
+  ros::NodeHandle nh;
+
+  ros::Subscriber map_sub = nh.subscribe("map", 10, mapCallback);
+
+  ros::spin();
+
+  return 0;
+}
 ```
