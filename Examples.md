@@ -57,6 +57,80 @@ int main(int argc, char *argv[])
 }
 ```
 
+# Integrate Point Cloud into UFOMap
+```cpp
+// For non-colored UFOMap
+#include <ufo/map/occupancy_map.h>
+// For colored UFOMap
+#include <ufo/map/occupancy_map_color.h>
+
+int main(int argc, char *argv[])
+{
+  // 10 cm voxel size.
+  double resolution = 0.1;
+
+  // Maximum range to integrate, in meters.
+  // Set to negative value to ignore maximum range.
+  double max_range = 7.0;
+
+  // The depth at which free space should be cleared.
+  // A higher value significantly increases the integration speed
+  // for smaller voxel sizes.
+  ufo::map::DepthType integration_depth = 1;
+  // Will free space at resolution * 2^(integration_depth) voxel size.
+
+  // Some translation
+  ufo::math::Vector3 translation(x, y, z); 
+
+  // Some rotation
+  ufo::math::Quaternion rotation(w, x, y, z);
+
+  ufo::math::Pose6 frame_origin(translation, rotation);
+
+  ufo::map::Point3 sensor_origin(translation);
+
+  //
+  // Without color
+  //
+
+  // Create a UFOMap
+  ufo::map::OccupancyMap map(resolution);
+
+  // Point cloud
+  ufo::map::PointCloud cloud;
+
+  // FILL IN POINT CLOUD
+
+  // Specify if the point cloud should be transformed in parallel or not.
+  bool parallel = true;
+  // Transform point cloud to correct frame
+  cloud.transform(frame_origin, parallel);
+
+  // Integrate point cloud into UFOMap
+  map.insertPointCloudDiscrete(sensor_origin, cloud, max_range, integration_depth);
+
+  //
+  // With color
+  //
+
+  // Create a UFOMap with color
+  ufo::map::OccupancyMapColor map_colored(resolution); 
+
+  // Point cloud with color
+  ufo::map::PointCloudColor cloud_colored;
+
+  // FILL IN POINT CLOUD
+
+  // Transform point cloud to correct frame
+  cloud_colored.transform(frame_origin, parallel);
+
+  // Integrate point cloud into UFOMap
+  map_colored.insertPointCloudDiscrete(sensor_origin, cloud_colored, max_range, integration_depth);
+
+
+  return 0;
+}
+```
 # Collision Checking
 # Finding C
 # Simple Path Planning
