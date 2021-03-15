@@ -79,15 +79,15 @@ int main(int argc, char *argv[])
   ufo::map::DepthType integration_depth = 1;
   // Will free space at resolution * 2^(integration_depth) voxel size.
 
-  // Some translation
-  ufo::math::Vector3 translation(x, y, z); 
+  // Some translation [x, y, z]
+  ufo::math::Vector3 translation(0.0, 0.0, 0.0); 
 
-  // Some rotation
-  ufo::math::Quaternion rotation(w, x, y, z);
+  // Some rotation (w, x, y, z)
+  ufo::math::Quaternion rotation(1.0, 0.0, 0.0, 0.0);
 
   ufo::math::Pose6 frame_origin(translation, rotation);
 
-  ufo::map::Point3 sensor_origin(translation);
+  ufo::math::Vector3 sensor_origin(translation);
 
   //
   // Without color
@@ -99,7 +99,14 @@ int main(int argc, char *argv[])
   // Point cloud
   ufo::map::PointCloud cloud;
 
-  // FILL IN POINT CLOUD
+  // Fill point cloud
+  cloud.resize(1000);
+  for (ufo::map::Point3& point : cloud)
+  {
+    point.x() = 1024 * rand () / (RAND_MAX + 1.0);
+    point.y() = 1024 * rand () / (RAND_MAX + 1.0);
+    point.z() = 1024 * rand () / (RAND_MAX + 1.0);
+  }
 
   // Specify if the point cloud should be transformed in parallel or not.
   bool parallel = true;
@@ -119,7 +126,15 @@ int main(int argc, char *argv[])
   // Point cloud with color
   ufo::map::PointCloudColor cloud_colored;
 
-  // FILL IN POINT CLOUD
+  // Fill point cloud
+  cloud_colored.resize(1000);
+  for (ufo::map::Point3Color& point : cloud_colored)
+  {
+    point.x() = 1024 * rand() / (RAND_MAX + 1.0);
+    point.y() = 1024 * rand() / (RAND_MAX + 1.0);
+    point.z() = 1024 * rand() / (RAND_MAX + 1.0);
+    point.setColor(rand() / RAND_MAX, rand() / RAND_MAX, rand() / RAND_MAX);
+  }
 
   // Transform point cloud to correct frame
   cloud_colored.transform(frame_origin, parallel);
