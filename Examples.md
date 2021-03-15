@@ -119,11 +119,6 @@ Without color
 ```
 With color
 ```cpp
-
-  //
-  // With color
-  //
-
   // Create a UFOMap with color
   ufo::map::OccupancyMapColor map_colored(resolution); 
 
