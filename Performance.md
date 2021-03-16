@@ -21,10 +21,10 @@ UFOMap fast is always freeing space at 16 cm voxel size in this case.
 Performed on the [cow dataset](https://projects.asl.ethz.ch/datasets/doku.php?id=iros2017).
 
 # Memory Consumption
-| Dataset         | UFOMap (MB) | OctoMap (MB) |
-| --------------- |:-----------:|:------------:|
-| FR-078 tidyup   | 7.42        | 21.49        |
-| FR-079 corridor | 19.70       | 51.86        |
-| Freiburg campus | 58.71       | 155.46       |
-| freiburg1_360   | 15.98       | 42.05        |
-| New College     | 29.41       | 75.40        |
+| Dataset         | Voxel size (cm) | UFOMap (MB) | OctoMap (MB) |
+| --------------- |:---------------:| -----------:| ------------:|
+| FR-078 tidyup   | 5               | 7.42        | 21.49        |
+| FR-079 corridor | 5               | 19.70       | 51.86        |
+| Freiburg campus | 20              | 58.71       | 155.46       |
+| freiburg1_360   | 2               | 15.98       | 42.05        |
+| New College     | 20              | 29.41       | 75.40        |
