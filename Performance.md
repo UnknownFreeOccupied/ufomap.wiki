@@ -51,4 +51,4 @@ Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de
 
 # Exploration
 Using UFOMap for [RH-NBVP exploration](https://github.com/ethz-asl/nbvplanner) significantly increases the exploration performance.
-
+![Exploration Performance](https://user-images.githubusercontent.com/6604166/111299304-11daf500-8650-11eb-8cc0-c78b0a70681d.png)
