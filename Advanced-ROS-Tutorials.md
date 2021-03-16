@@ -247,13 +247,13 @@ int main(int argc, char *argv[])
         // Conversion was successful
         msg->header.stamp = ros::Time::now();
         msg->header.frame_id = "map";
-        map_pubs[d].publish(msg);		        
-      
-        // Reset min/max change detection so we get correct axis-aligned bounding box
-        // next time we publish.
-        map.resetMinMaxChangeDetection();
+        map_pubs[d].publish(msg);		       
       }
     }
+      
+    // Reset min/max change detection so we get correct axis-aligned bounding box
+    // next time we publish.
+    map.resetMinMaxChangeDetection();
 
     rate.sleep();
   }
