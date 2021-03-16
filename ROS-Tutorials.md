@@ -53,7 +53,7 @@ int main(int argc, char *argv[])
 
 # UFOMap subscriber
 ```cpp
-// We will publish colored UFOMaps in this tutorial
+// We will subscribe to colored UFOMaps in this tutorial
 #include <ufo/map/occupancy_map_color.h>
 // UFOMap ROS msg
 #include <ufomap_msgs/UFOMapStamped.h>
@@ -83,6 +83,63 @@ int main(int argc, char *argv[])
   ros::NodeHandle nh;
 
   ros::Subscriber map_sub = nh.subscribe("map", 10, mapCallback);
+
+  ros::spin();
+
+  return 0;
+}
+```
+
+# Integrate sensor_msgs/PointCloud2
+```cpp
+// We will create colored UFOMap in this tutorial
+#include <ufo/map/occupancy_map_color.h>
+// UFOMap ROS msg
+#include <ufomap_msgs/UFOMapStamped.h>
+// To convert between UFO and ROS
+#include <ufomap_msgs/conversions.h>
+#include <ufomap_ros/conversions.h>
+
+#include <ros/ros.h>
+#include <sensor_msgs/PointCloud2.h>
+
+// Create a colored UFOMap
+ufo::map::OccupancyMapColor map(0.1);
+
+// TF listener
+tf2_ros::Buffer tf_buffer;
+tf2_ros::TransformListener tf_listener(tf_buffer);
+
+void mapCallback(sensor_msgs::PointCloud2::ConstPtr const &msg)
+{
+  // Get transform
+  ufo::math::Pose6 transform;
+  try {
+    // Lookup transform
+    geometry_msgs::TransformStamped tf_transform = tf_buffer_.lookupTransform("map", msg->header.frame_id, msg->header.stamp, ros::Duration(0.1));
+    // Convert ROS transform to UFO transform
+    transform = ufomap_ros::rosToUfo(tf_transform.transform);
+  } catch (tf2::TransformException &ex) {
+    ROS_WARN_THROTTLE(1, "%s", ex.what());
+    return;
+  }
+
+  ufo::map::PointCloudColor cloud;
+  // Convert ROS point cloud to UFO point cloud
+  ufomap_ros::rosToUfo(*msg, cloud);
+  // Transform point cloud to correct frame, do it in parallel (second param true)
+  cloud.transform(transform, true);
+
+  // Integrate point cloud into UFOMap, no max range (third param -1), free space at depth level 1 (fourth param 1)
+  map.insertPointCloudDiscrete(transform.translation(), cloud, -1, 1);
+}
+
+int main(int argc, char *argv[])
+{
+  ros::init(argc, argv, "ufomap_point_cloud");
+  ros::NodeHandle nh;
+
+  ros::Subscriber cloud_sub = nh.subscribe("cloud", 10, cloudCallback);
 
   ros::spin();
 
