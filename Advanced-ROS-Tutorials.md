@@ -365,3 +365,7 @@ int main(int argc, char *argv[])
   return 0;
 }
 ```
+
+Here we created two helper functions to check if our current map is of the same type as the message in our callback and then another function to create a UFOMap of the correct type based on the current message in the callback.
+
+It is recommended to read up about `std::variant` and `std::visit` if this code is confusing.
