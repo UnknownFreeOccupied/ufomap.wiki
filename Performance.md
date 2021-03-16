@@ -23,6 +23,8 @@ UFOMap fast is always freeing space at 16 cm voxel size in this case.
 Performed on the [cow dataset](https://projects.asl.ethz.ch/datasets/doku.php?id=iros2017).
 
 # Memory Consumption
+UFOMap differentiates between inner nodes and leaf nodes and is packing the nodes more densly. This means UFOMap uses less memory compared to OctoMap.
+
 | Dataset         | Voxel size (cm) | UFOMap (MB) | OctoMap (MB) |
 | --------------- |:---------------:|:-----------:|:------------:|
 | FR-078 tidyup   | 5               | 7.42        | 21.49        |
