@@ -273,3 +273,89 @@ Step by step what we did here:
 1. Created a vector of X publishers, publisher d publishes the map at depth d.
 2. Check if any node is subscribing to the topic. If there is no node subscribing to the topic we do not publish on that topic.
 3. If there is a node subscribing to the topic we publish on that topic at the corresponding depth.
+
+# Support Vanilla and Colored UFOMap in the Same Node
+In this tutorial, we will show how you can write your node such that it supports both vanilla and colored UFOMaps. We will utilize `std::variant` for this.
+
+```cpp
+#include <ufo/map/occupancy_map.h>
+#include <ufo/map/occupancy_map_color.h>
+// UFOMap ROS msg
+#include <ufomap_msgs/UFOMapStamped.h>
+// To convert between UFO and ROS
+#include <ufomap_msgs/conversions.h>
+#include <ufomap_ros/conversions.h>
+
+#include <ros/ros.h>
+
+#include <variant>
+
+// Create a UFOMap variant
+std::variant<std::monostate, ufo::map::OccupancyMap, ufo::map::OccupancyMapColor> map;
+
+bool checkMap(std::string const &type, double resolution, ufo::map::DepthType depth_levels)
+{
+  return std::visit([&type, resolution, depth_levels](auto &map_l) -> bool {
+    if constexpr (!std::is_same_v<std::decay_t<decltype(map_l)>, std::monostate>) {
+      return map_l.getTreeType() == type && 
+             map_l.getResolution() == resolution &&
+	      map_l.getTreeDepthLevels() == depth_levels;
+    }
+    return false;
+  }, map);
+}
+
+bool createMap(ufomap_msgs::UFOMapMetaData const &info)
+{
+  double occupied_thres = 0.5;
+  double free_thres = 0.5;
+
+  // FIXME: Remove hardcoded
+  if ("occupancy_map" == info.id) {
+    map.emplace<ufo::map::OccupancyMap>(info.resolution, info.depth_levels, true,
+		                           occupied_thres, free_thres);
+    return true;
+  } else if ("occupancy_map_color" == info.id) {
+    map.emplace<ufo::map::OccupancyMapColor>(info.resolution, info.depth_levels, true,
+		                                occupied_thres, free_thres);
+    return true;
+  }
+
+  // TODO: Should remove VOXEL_COLOR option if none color UFOMap
+  return false;
+}
+
+void mapCallback(ufomap_msgs::UFOMapStamped::ConstPtr const& msg)
+{
+  if (!checkMap(msg->map.info.id, msg->map.info.resolution, msg->map.info.depth_levels)) {
+    if (!createMap(msg->map.info)) {
+      ROS_WARN("Unknown UFOMap type '%s'", msg->map.info.id.c_str());
+      return;
+    }
+  }
+
+  std::visit([&msg](auto &map_l) {
+    if constexpr (!std::is_same_v<std::decay_t<decltype(map_l)>, std::monostate>) {
+      // Convert ROS message to UFOMap
+      if (ufomap_msgs::msgToUfo(msg->map, map_l)) {
+        // Conversion was successful
+        ROS_INFO("UFOMap conversion successful");
+      } else {
+        ROS_WARN("UFOMap conversion failed");
+      }
+    }
+  }, map);
+}
+
+int main(int argc, char *argv[])
+{
+  ros::init(argc, argv, "ufomap_subscriber");
+  ros::NodeHandle nh;
+
+  ros::Subscriber map_sub = nh.subscribe("map", 10, mapCallback);
+
+  ros::spin();
+
+  return 0;
+}
+```
