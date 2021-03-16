@@ -22,7 +22,7 @@ Performed on the [cow dataset](https://projects.asl.ethz.ch/datasets/doku.php?id
 
 # Memory Consumption
 | Dataset         | Voxel size (cm) | UFOMap (MB) | OctoMap (MB) |
-| --------------- |:---------------:| -----------:| ------------:|
+| --------------- |:---------------:|:-----------:|:------------:|
 | FR-078 tidyup   | 5               | 7.42        | 21.49        |
 | FR-079 corridor | 5               | 19.70       | 51.86        |
 | Freiburg campus | 20              | 58.71       | 155.46       |
