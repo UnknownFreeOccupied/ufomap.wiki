@@ -1,4 +1,6 @@
 # Creating a UFOMap
+In the first tutorial, we will simply create a UFOMap.
+
 ```cpp
 // For non-colored UFOMap
 #include <ufo/map/occupancy_map.h>
@@ -58,6 +60,8 @@ int main(int argc, char *argv[])
 ```
 
 # Integrate Point Cloud into UFOMap
+For mapping, we need to integrate data into the map. Here we will do that.
+
 ```cpp
 // For non-colored UFOMap
 #include <ufo/map/occupancy_map.h>
@@ -146,65 +150,102 @@ With color
 ```
 
 # Collision Checking
+The map is usually used for path/trajectory planning or similar. It is therefore important to be able to do efficient collision checking against the map. Here we will go through how to do exactly this.
+
+When operating in partially or fully unknown environments it is important to take into account the unknown space when performing collision checking; otherwise, the robot might collide with obstacles the robot does not know about yet. With UFOMap it is easy and fast to access the unknown space since it is modeled explicitly, like the occupied and free space.
+
 ```cpp
-// For non-colored UFOMap
-#include <ufo/map/occupancy_map.h>
-// For colored UFOMap
+// We will create a colored UFOMap in this tutorial
 #include <ufo/map/occupancy_map_color.h>
+
+#include <iostream>
+
+bool isInCollision(ufo::map::OccupancyMapColor const& map, ufo::geometry::BoundingVar const& bounding_volume, 
+                   bool occupied_space = true, bool free_space = true,
+                   bool unknown_space = false, ufo::map::DepthType min_depth = 0)
+{
+  // Iterate through all leaf nodes that intersects the bounding volume
+  for (auto it = map.beginLeaves(bounding_volume, occupied_space, free_space, unknown_space, false, min_depth), 
+        it_end = map.endLeaves(); it != it_end; ++it) {
+    // Is in collision since a leaf node intersects the bounding volume.
+    return true;
+  }
+  // No leaf node intersects the bounding volume.
+  return false;
+}
 
 int main(int argc, char *argv[])
 {
-  // 10 cm voxel size.
-  double resolution = 0.1;
-  // Number of levels for the octree. Has to be [2, 21].
-  // This determines the maximum volume that can be represented by the map
-  // resolution * 2^(depth_levels) meter in each dimension.
-  ufo::map::DepthType depth_levels = 16; // Default: 16
-  // If automatic pruning should be enabled/disabled.
-  // If disabled it is possible to safely integrate and access data
-  // at the same time. Can manually prune the tree.
-  bool automatic_pruning = false; // Default: true
+  // 2 cm voxel size.
+  double resolution = 0.02;
+
+  // Create a colored UFOMap
+  ufo::map::OccupancyMapColor map(resolution); 
+
+  // TOOD: FILL MAP WITH DATA
+
+  // The robot's current position
+  ufo::math::Vector3 position(0.0, 0.0, 0.0);
+
+  // The goal, where the robot wants to move
+  ufo::math::Vector3 goal(10.0, 5.0, 0.0);
+
+  // The robot's size (radius)
+  double radius = 0.5;
+
+  // Sphere with center at position and radius radius.
+  ufo::geometry::Sphere sphere(position, radius);
+
+  // Check if the robot is currently in collision with occupied space at the finest map resolution, depth 0 (2 cm).
+  if (isInCollision(map, sphere, true, false, false, 0)) {
+    std::cout << "Robot in collision with occupied space" << std::endl;
+  }
+
+  // Check if the robot is currently in collision with unknown space at the depth 1 (4 cm).
+  if (isInCollision(map, sphere, false, false, true, 1)) {
+    std::cout << "Robot in collision with unknown space" << std::endl;
+  }
+
+  // Check if the robot is currently in collision with either occupied or unknown space at the depth 2 (8 cm).
+  if (isInCollision(map, sphere, true, false, true, 2)) {
+    std::cout << "Robot in collision with occupied or unknown space" << std::endl;
+  }
+
+  // Check if it is possible to move between the robot's current position and goal
+
+  // The direction from position to goal
+  ufo::math::Vector3 direction = goal - position;
+  // The center between position and goal
+  ufo::math::Vector3 center = position + (direction / 2.0);
+  // The distance between position and goal
+  double distance = direction.norm();
+  // Normalize direction
+  direction /= distance;
+
+  // Calculate yaw, pitch and roll for oriented bounding box
+  double yaw = -atan2(direction[1], direction[0]);
+  double pitch = -asin(direction[2]);
+  double roll = 0;  // TODO: Fix
+
   
-  // Occupied threshold. Voxels with an occupancy value
-  // strictly above this will be classified as occupied.
-  double occupied_thres = 0.5; // Default: 0.5
-  // Free threshold. Voxels with an occupancy value
-  // strictly below this will be classified as free.
-  double free_thres = 0.5; // Default: 0.5
-  // Voxels with an occupancy value free_thres <= v <= occupied_thres
-  // will be classified as unknown.
+  // Create an oriented bounding box between position and goal, with a size radius.
+  ufo::geometry::OBB obb(center, ufo::math::Vector3(distance / 2.0, radius, radius),
+			     ufo::math::Quaternion(roll, pitch, yaw));
 
-  // How much the occupancy value of a voxel should be increased when "hit".
-  // This value should be (0.5, 1].
-  double prob_hit = 0.7; // Default: 0.7
-  // How much the occupancy value of a voxel should be decreased when "miss".
-  // This value should be [0, 0.5).
-  double prob_miss = 0.4; // Default: 0.4
-
-  // Minimum and maximum clamping thresholds. These are used to increased 
-  // the amount the can be pruned. A voxel with with an occupancy value 
-  // clamping_thres_max < v < clamping_thres_min will be clamped to either 
-  // clamping_thres_min or clamping_thres_max.
-  double clamping_thres_min = 0.1192; // Default: 0.1192
-  double clamping_thres_max = 0.971;  // Default: 0.971
-
-  // To create a UFOMap
-  ufo::map::OccupancyMap map(resolution, depth_levels, automatic_pruning, occupied_thres,
-	                      free_thres, prob_hit, prob_miss, clamping_thres_min,
-	                      clamping_thres_max);
-
-  // We can also use the default parameter values. You only have to specify a resolution,
-  // if you do not wish to change anything else.
-  ufo::map::OccupancyMap map_2(resolution);
-
-  // To create a colored UFOMap without automatic pruning
-  ufo::map::OccupancyMapColor map_colored(resolution, depth_levels, automatic_pruning); 
+  // Check if the oriented bounding box collides with either occupied or unknown space, at depth 3 (16 cm)
+  if (isInCollision(map, obb, true, false, true, 3)) {
+    std::cout << "The path between position and goal is not clear" << std::endl;
+  } else {
+    std::cout << "It is possible to move between position and goal in a straight line" << std::endl;
+  }
+  
 
   return 0;
 }
 ```
 
 # K-Nearest Neighbor Search
+
 
 # ROS Tutorials
 Next, you can look at the [ROS-specific tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials) for efficient use of UFOMap with ROS.
