@@ -4,6 +4,70 @@ Here are advanced examples of how UFOMap can be used with ROS. Most of the thing
 # Publish Only Updated Part of Map
 Often only a small portion of the map will be updated at a time. To increase performance and reduce the amount of data that has to be published between nodes, it is possible to define which part of the map should be published.
 
+```cpp
+// We will publish colored UFOMaps in this tutorial
+#include <ufo/map/occupancy_map_color.h>
+// UFOMap ROS msg
+#include <ufomap_msgs/UFOMapStamped.h>
+// To convert between UFO and ROS
+#include <ufomap_msgs/conversions.h>
+#include <ufomap_ros/conversions.h>
+
+#include <ros/ros.h>
+
+int main(int argc, char *argv[])
+{
+  ros::init(argc, argv, "ufomap_publisher");
+  ros::NodeHandle nh;
+
+  ros::Publisher map_pub = nh.advertise<ufomap_msgs::UFOMapStamped>("map", 10);
+
+  // Create a colored UFOMap
+  ufo::map::OccupancyMapColor map(0.1);
+
+  // Enable min/max change detection. This allows us to get an 
+  // axis-aligned bounding box of the updated region.
+  map.enableMinMaxChangeDetection(true);
+
+  // If the UFOMap should be compressed using LZ4.
+  // Good if you are sending the UFOMap between computers.
+  bool compress = false;
+
+  // Lowest depth to publish.
+  // Higher value means less data to transfer, good in
+  // situation where the data rate is low.
+  // Many nodes do not require detailed maps as well.
+  ufo::map::DepthType pub_depth = 0;
+
+  ros::Rate rate(10);
+  while (ros::ok()) {
+    // TODO: Integrate data into map
+
+    // Get axis-aligned bounding box of update part of the map.
+    ufo::geometry::AABB updated_aabb(map.minChange(), map.maxChange());
+
+    // This is the UFOMap message object.
+    ufomap_msgs::UFOMapStamped::Ptr msg(new ufomap_msgs::UFOMapStamped);
+    // Convert UFOMap to ROS message. Here we add the axis-aligned bounding box,
+    // which tells us what part of the UFOMap we want to publish.
+    if (ufomap_msgs::ufoToMsg(map, msg->map, updated_aabb, compress, pub_depth)) {
+      // Conversion was successful
+      msg->header.stamp = ros::Time::now();
+      msg->header.frame_id = "map";
+      map_pub.publish(msg);		        
+      
+      // Reset min/max change detection so we get correct axis-aligned bounding box
+      // next time we publish.
+      map.resetMinMaxChangeDetection();
+    }
+
+    rate.sleep();
+  }
+
+  return 0;
+}
+```
+
 # Publish Full Map to New Subscribers
 If you followed the previous tutorial and now only publish the updated part of the map, you will notice that when nodes subscribe to the map at different times they will not receive the full map. In order to solve this, we have to detect when a new node is subscribing to our map and send the whole map to that node.
 
