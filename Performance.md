@@ -33,6 +33,8 @@ Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de
 
 
 # Number of Nodes
+UFOMap's explicit representation of unknown space means it has more nodes in total compared to OctoMap. However, as seen in [Memory Consumption](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#memory-consumption) above, it still uses less memory.
+
 | Dataset         | Voxel size (cm) | UFOMap      | OctoMap      |
 | --------------- |:---------------:|:-----------:|:------------:|
 | FR-078 tidyup   | 5               | 1 642 113   | 1 369 165    |
