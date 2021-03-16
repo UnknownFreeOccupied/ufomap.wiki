@@ -35,5 +35,6 @@ Please find more information in the following wiki-pages:
 * [Exploration](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#exploration)
 * [More in the Paper](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#more-in-the-paper)
 ### [Example Outputs](https://github.com/UnknownFreeOccupied/ufomap/wiki/Example-Outputs)
+* [Real-time Volumetric Mapping](https://github.com/UnknownFreeOccupied/ufomap/wiki/Example-Outputs#real-time-volumetric-mapping)
 ### [Data Repository](https://github.com/UnknownFreeOccupied/ufomap/wiki/Data-Repository)
 ### [API](https://github.com/UnknownFreeOccupied/ufomap/wiki/API)
