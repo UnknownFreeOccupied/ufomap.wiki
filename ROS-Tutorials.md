@@ -154,7 +154,7 @@ int main(int argc, char *argv[])
 ```
 
 # Perform Mapping
-It is recommended to use the [UFOMap mapping server](https://github.com/UnknownFreeOccupied/ufomap/tree/master/ufomap_ros/ufomap_mapping) if you want to easily perform mapping. The mapping server listens for `sensor_msgs/PointCloud2` and publishes UFOMap. It also provides a number of services and is highly configurable. It is possible to configure the mapping server while it is running using [dynamic reconfigure](https://www.google.com/search?hl=en&q=dynamic%20reconfigure). Go to the [UFOMap mapping server](https://github.com/UnknownFreeOccupied/ufomap/tree/master/ufomap_ros/ufomap_mapping) page to read more.
+It is recommended to use the [UFOMap mapping server](https://github.com/UnknownFreeOccupied/ufomap/tree/master/ufomap_ros/ufomap_mapping) if you want to easily perform mapping. The mapping server listens for `sensor_msgs/PointCloud2` and publishes UFOMap. It also provides a number of services and is highly configurable. It is possible to configure the mapping server while it is running using [dynamic reconfigure](http://wiki.ros.org/dynamic_reconfigure). Go to the [UFOMap mapping server](https://github.com/UnknownFreeOccupied/ufomap/tree/master/ufomap_ros/ufomap_mapping) page to read more.
 
 # Visualize UFOMap in RViz
 In the video below you can see how to use the UFOMap RViz plugin. Because of the number of voxels to display when mapping at small voxel sizes (2 cm and below), RViz gets slow. An update to the UFOMap RViz plugin, that is faster, is in development.
