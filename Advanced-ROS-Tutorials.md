@@ -184,6 +184,8 @@ Mapping at a fine voxel size (2 cm or below) results in a lot of data. In a comp
 
 #include <ros/ros.h>
 
+#include <vector>
+
 // Function that publishes the whole map to new nodes that subscribe to the map.
 // d is the depth of the map we should publish.
 void mapConnectCallback(ros::SingleSubscriberPublisher const &pub, int d) 
@@ -266,5 +268,10 @@ int main(int argc, char *argv[])
   return 0;
 }
 ```
+
+Step by step what we did here:
+1. Created a vector of X publishers, publisher d publishes the map at depth d.
+2. Check if any node is subscribing to the topic. If there is no node subscribing to the topic we do not publish on that topic.
+3. If there is a node subscribing to the topic we publish on that topic at the corresponding depth.
 
 # 
