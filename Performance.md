@@ -18,4 +18,6 @@
 
 UFOMap fast is always freeing space at 16 cm voxel size in this case.
 
-# Runtime Comparison
+Performed on the [cow dataset](https://projects.asl.ethz.ch/datasets/doku.php?id=iros2017).
+
+# Memory Consumption
