@@ -103,6 +103,7 @@ int main(int argc, char *argv[])
 
 #include <ros/ros.h>
 #include <sensor_msgs/PointCloud2.h>
+#include <tf2_ros/transform_listener.h>
 
 // Create a colored UFOMap
 ufo::map::OccupancyMapColor map(0.1);
