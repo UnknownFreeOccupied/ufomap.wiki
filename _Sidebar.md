@@ -17,6 +17,7 @@
 * [Perform Mapping](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#perform-mapping)
 * [Visualize UFOMap in RViz](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#visualize-ufomap-in-rviz)
 * [General UFOMap Usage](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#general-ufomap-usage)
+### [Advanced ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Advanced-ROS-Tutorials)
 ### [Performance](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance)
 * [Integrator](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#integrator)
 * [Memory Consumption](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#memory-consumption)
