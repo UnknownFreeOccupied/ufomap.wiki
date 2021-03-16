@@ -230,7 +230,6 @@ int main(int argc, char *argv[])
   double yaw = -atan2(direction[1], direction[0]);
   double pitch = -asin(direction[2]);
   double roll = 0;  // TODO: Fix
-
   
   // Create an oriented bounding box between position and goal, with a size radius.
   ufo::geometry::OBB obb(center, ufo::math::Vector3(distance / 2.0, radius, radius),
