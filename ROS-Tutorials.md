@@ -157,3 +157,6 @@ TODO: Upload video showing this
 
 # General UFOMap Usage
 For general UFOMap usage see [Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials).
+
+# Advanced ROS Tutorials
+Next, you can look at [advanced UFOMap ROS tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Advanced-ROS-Tutorials).
