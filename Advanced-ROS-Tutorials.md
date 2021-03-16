@@ -291,6 +291,7 @@ In this tutorial, we will show how you can write your node such that it supports
 #include <variant>
 
 // Create a UFOMap variant
+// The first is std::monostate so we do not have to initialize it.
 std::variant<std::monostate, ufo::map::OccupancyMap, ufo::map::OccupancyMapColor> map;
 
 // This function checks if the current map is of correct type and has correct resolution and
