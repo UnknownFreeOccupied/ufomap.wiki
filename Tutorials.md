@@ -267,6 +267,8 @@ As you can see, it is very simple checking for collisions using UFOMap. There ar
 * Sphere
   * `ufo::geometry::Sphere`
 
+More are being added.
+
 It is also possible to combine multiple of these into a `ufo::geometry::BoundingVolume`.
 
 # K-Nearest Neighbor Search
