@@ -88,4 +88,4 @@ source ../devel/setup.bash
 Now you should be able to use UFOMap efficiently with ROS!
 
 # Next Step
-Please see [Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/tutorials) for examples on how to use UFOMap.
+Please see [Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/tutorials) for tutorials on how to use UFOMap.
