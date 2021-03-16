@@ -14,6 +14,7 @@
 * [UFOMap Publisher](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-publisher)
 * [UFOMap Subscriber](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-subscriber)
 * [Integrate sensor_msgs/PointCloud2](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#integrate-sensor_msgspointcloud2)
+* [Perform Mapping](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#perform-mapping)
 * [Visualize UFOMap in RViz](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#visualize-ufomap-in-rviz)
 * [General UFOMap Usage](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#general-ufomap-usage)
 ### [Performance](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance)
