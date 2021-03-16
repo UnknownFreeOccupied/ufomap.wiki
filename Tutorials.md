@@ -160,7 +160,8 @@ When operating in partially or fully unknown environments it is important to tak
 
 #include <iostream>
 
-bool isInCollision(ufo::map::OccupancyMapColor const& map, ufo::geometry::BoundingVar const& bounding_volume, 
+bool isInCollision(ufo::map::OccupancyMapColor const& map, 
+                   ufo::geometry::BoundingVar const& bounding_volume, 
                    bool occupied_space = true, bool free_space = true,
                    bool unknown_space = false, ufo::map::DepthType min_depth = 0)
 {
@@ -197,7 +198,8 @@ int main(int argc, char *argv[])
   // Sphere with center at position and radius radius.
   ufo::geometry::Sphere sphere(position, radius);
 
-  // Check if the robot is currently in collision with occupied space at the finest map resolution, depth 0 (2 cm).
+  // Check if the robot is currently in collision with occupied space 
+  // at the finest map resolution, depth 0 (2 cm).
   if (isInCollision(map, sphere, true, false, false, 0)) {
     std::cout << "Robot in collision with occupied space" << std::endl;
   }
@@ -207,7 +209,8 @@ int main(int argc, char *argv[])
     std::cout << "Robot in collision with unknown space" << std::endl;
   }
 
-  // Check if the robot is currently in collision with either occupied or unknown space at the depth 2 (8 cm).
+  // Check if the robot is currently in collision with either occupied or unknown space
+  // at the depth 2 (8 cm).
   if (isInCollision(map, sphere, true, false, true, 2)) {
     std::cout << "Robot in collision with occupied or unknown space" << std::endl;
   }
@@ -233,7 +236,8 @@ int main(int argc, char *argv[])
   ufo::geometry::OBB obb(center, ufo::math::Vector3(distance / 2.0, radius, radius),
 			     ufo::math::Quaternion(roll, pitch, yaw));
 
-  // Check if the oriented bounding box collides with either occupied or unknown space, at depth 3 (16 cm)
+  // Check if the oriented bounding box collides with either occupied or unknown space,
+  // at depth 3 (16 cm)
   if (isInCollision(map, obb, true, false, true, 3)) {
     std::cout << "The path between position and goal is not clear" << std::endl;
   } else {
