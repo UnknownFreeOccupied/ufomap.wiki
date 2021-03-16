@@ -22,6 +22,7 @@ Please find more information in the following wiki-pages:
 * [Integrate sensor_msgs/PointCloud2](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#integrate-sensor_msgspointcloud2)
 * [Perform Mapping](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#perform-mapping)
 * [Visualize UFOMap in RViz](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#visualize-ufomap-in-rviz)
+* [Convert Between UFOMap and OctoMap](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#convert-between-ufomap-and-octomap)
 * [General UFOMap Usage](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#general-ufomap-usage)
 * [Advanced ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#advanced-ros-tutorials)
 ### [Advanced ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Advanced-ROS-Tutorials)
