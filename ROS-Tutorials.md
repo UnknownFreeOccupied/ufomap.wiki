@@ -157,6 +157,7 @@ It is recommended to use the [UFOMap mapping server](https://github.com/UnknownF
 
 # Visualize UFOMap in RViz
 In the video below you can see how to use the UFOMap RViz plugin. Because of the number of voxels to display when mapping at small voxel sizes (2 cm and below), RViz gets slow. An update to the UFOMap RViz plugin, that is faster, is in development.
+
 [![UFOMap RViz plugin video](https://img.youtube.com/vi/j1oeP1uceic/0.jpg)](https://www.youtube.com/watch?v=j1oeP1uceic)
 
 # General UFOMap Usage
