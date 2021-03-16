@@ -97,8 +97,6 @@ int main(int argc, char *argv[])
 ```cpp
 // We will create colored UFOMap in this tutorial
 #include <ufo/map/occupancy_map_color.h>
-// UFOMap ROS msg
-#include <ufomap_msgs/UFOMapStamped.h>
 // To convert between UFO and ROS
 #include <ufomap_msgs/conversions.h>
 #include <ufomap_ros/conversions.h>
