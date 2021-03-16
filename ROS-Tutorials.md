@@ -1,7 +1,7 @@
 # Introduction
 Here are examples of how to use UFOMap with ROS. These are not complete examples, it is therefore not possible to run them as is. They are simply to showcase how to do certain things.
 
-# UFOMap publisher
+# UFOMap Publisher
 ```cpp
 // We will publish colored UFOMaps in this tutorial
 #include <ufo/map/occupancy_map_color.h>
@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
 }
 ```
 
-# UFOMap subscriber
+# UFOMap Subscriber
 ```cpp
 // We will subscribe to colored UFOMaps in this tutorial
 #include <ufo/map/occupancy_map_color.h>
