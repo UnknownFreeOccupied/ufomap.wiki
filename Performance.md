@@ -15,6 +15,7 @@
 | UFOMap        |                 | 371 ± 254     |
 | OctoMap       |   2             | 745 ± 548     |
 | UFOMap fast   |                 | 28 ± 15       |
+
 UFOMap fast is always freeing space at 16 cm voxel size in this case.
 
 # Runtime Comparison
