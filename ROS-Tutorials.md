@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
 
   ros::Rate rate(10);
   while (ros::ok()) {
-    // TODO: Fill in map with some data
+    // TODO: Integrate data into map
 
     // This is the UFOMap message object.
     ufomap_msgs::UFOMapStamped::Ptr msg(new ufomap_msgs::UFOMapStamped);
