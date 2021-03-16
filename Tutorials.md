@@ -354,5 +354,8 @@ int main(int argc, char *argv[])
 }
 ```
 
+Again, there are more types of bounding volumes you can use and you can also combine them here.
+
+As you can see, it is simple to find the closest voxel and distance to a position using UFOMap. It is also possible to specify a bounding volume to search inside, which can be useful if you want to discard the floor for example when looking for the closest obstacle.
 # ROS Tutorials
 Next, you can look at the [ROS-specific tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials) for efficient use of UFOMap with ROS.
