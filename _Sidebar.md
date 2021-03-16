@@ -11,6 +11,8 @@
 * [Finding C](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#finding-c)
 * [Simple Path Planning](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#simple-path-planning)
 ### [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials)
+* [UFOMap publisher](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-publisher)
+* [UFOMap subscriber](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-subscriber)
 ### [Performance](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance)
 * [Integrator](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#integrator)
 * [Runtime Comparison](https://github.com/UnknownFreeOccupied/ufomap/wiki/Performance#runtime-comparison)
