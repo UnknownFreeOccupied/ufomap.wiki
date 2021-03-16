@@ -1,4 +1,4 @@
-# Integrator Performance
+# Integrator
 UFOMap introduced a new fast integrator. This integrator is freeing space at a higher level in the octree, making it significantly faster while still preserving the occupied space.
 
 | Method        | Voxel size (cm) | Time (ms)     |
