@@ -272,7 +272,87 @@ More are being added.
 It is also possible to combine multiple of these into a `ufo::geometry::BoundingVolume`.
 
 # K-Nearest Neighbor Search
+It can also be useful to find the closest voxel of a specific type from a point. In this example we will show you how you can do just that.
 
+```cpp
+// We will create a colored UFOMap in this tutorial
+#include <ufo/map/occupancy_map_color.h>
+
+#include <iostream>
+
+int main(int argc, char *argv[])
+{
+  // 2 cm voxel size.
+  double resolution = 0.02;
+
+  // Create a colored UFOMap
+  ufo::map::OccupancyMapColor map(resolution); 
+
+  // TOOD: FILL MAP WITH DATA
+
+  // The robot's current position
+  ufo::math::Vector3 position(0.0, 0.0, 0.0);
+
+  // Find the closest occupied voxel to position at depth 0 (2 cm)
+  for (auto it = map.beginNNLeaves(position, true, false, false, false, 0), 
+        it_end = map.endNNLeaves(); it != it_end; ++it) {
+    std::cout << "The closest occupied space to position is at " << it.getX() << " " << 
+                 it.getY() << " " << it.getZ() << ", " << it.getDistance() << " meter away" << std::endl;
+    // We do not have to break if we want X number of closest voxels.
+    // Here we only want the closest, so we break here.
+    break;
+  }
+
+  // Find the closest three occupied or unknown voxels to position at depth 3 (2 cm)
+  int i = 3;
+  for (auto it = map.beginNNLeaves(position, true, false, true, false, 3), 
+        it_end = map.endNNLeaves(); it != it_end; ++it) {
+    std::cout << "Position: " << it.getX() << " " << it.getY() << " " << it.getZ() << std::endl;
+    std::cout << "Distance: " << it.getDistance() << " meter" << std::endl;
+    if (it.isOccupied()) {
+      std::cout << "The voxel is occupied" << std::endl;
+    } else if (it.isUnknown()) {
+      std::cout << "The voxel is unknown" << std::endl;
+    }
+    if (0 > --i) {
+      break;
+    }
+  }
+
+  // Find the closest occupied or unknown distance inside bounding volume [-10, -10, 0] to [10, 10, 1].
+  ufo::math::Vector3 min_point(-10.0, -10.0, 0.0);
+  ufo::math::Vector3 max_point(10.0, 10.0, 1.0);
+  ufo::geometry::AABB aabb(min_point, max_point);
+
+  for (auto it = map.beginNNLeaves(aabb, position, true, false, true, false, 0), 
+        it_end = map.endNNLeaves(); it != it_end; ++it) {
+    std::cout << "Position: " << it.getX() << " " << it.getY() << " " << it.getZ() << std::endl;
+    std::cout << "Distance: " << it.getDistance() << " meter" << std::endl;
+    if (it.isOccupied()) {
+      std::cout << "The voxel is occupied" << std::endl;
+    } else if (it.isUnknown()) {
+      std::cout << "The voxel is unknown" << std::endl;
+    }
+    break;
+  }
+
+  // Find closest free space within a sphere
+  // The sphere's radius
+  double radius = 0.5;
+
+  // Sphere with center at position and radius radius.
+  ufo::geometry::Sphere sphere(position, radius);
+
+  for (auto it = map.beginNNLeaves(sphere, position, false, true, false, false, 0), 
+        it_end = map.endNNLeaves(); it != it_end; ++it) {
+    std::cout << "Position: " << it.getX() << " " << it.getY() << " " << it.getZ() << std::endl;
+    std::cout << "Distance: " << it.getDistance() << " meter" << std::endl;
+    break;
+  }
+
+  return 0;
+}
+```
 
 # ROS Tutorials
 Next, you can look at the [ROS-specific tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials) for efficient use of UFOMap with ROS.
