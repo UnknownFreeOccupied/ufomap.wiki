@@ -1,22 +1,15 @@
 # Integrator
 UFOMap introduced a new fast integrator. This integrator is freeing space at a higher level in the octree, making it significantly faster while still preserving the occupied space.
 
-| Method        | Voxel size (cm) | Time (ms)     |
-| ------------- |:---------------:| -------------:|
-| UFOMap        | 16              | 4.98 ± 1.30   |
-| OctoMap       |                 | 5.52 ± 1.66   |
-|               |                 |               |
-| UFOMap        |                 | 12.3 ± 7.4    |
-| OctoMap       |   8             | 16.3 ± 10.4   |
-| UFOMap fast   |                 | 6.5 ± 2.2     |
-|               |                 |               |
-| UFOMap        |                 | 60.9 ± 44.7   |
-| OctoMap       |   4             | 104.6 ± 82.2  |
-| UFOMap fast   |                 | 10.9 ± 4.7    |
-|               |                 |               |
-| UFOMap        |                 | 371 ± 254     |
-| OctoMap       |   2             | 745 ± 548     |
-| UFOMap fast   |                 | 28 ± 15       |
+| Method                               | Voxel size (cm) | Time (ms)                                     |
+| ------------------------------------ |:---------------:| ---------------------------------------------:|
+| UFOMap <br> OctoMap                  | 16              | 4.98 ± 1.30 <br> 5.52 ± 1.66                  |
+|                                      |                 |                                               |
+| UFOMap <br> OctoMap <br> UFOMap fast | 8               | 12.3 ± 7.4 <br> 16.3 ± 10.4 <br> 6.5 ± 2.2    |
+|                                      |                 |                                               |
+| UFOMap <br> OctoMap <br> UFOMap fast | 4               | 60.9 ± 44.7 <br> 104.6 ± 82.2 <br> 10.9 ± 4.7 |
+|                                      |                 |                                               |
+| UFOMap <br> OctoMap <br> UFOMap fast | 2               | 371 ± 254 <br> 745 ± 548 <br> 28 ± 15         |
 
 UFOMap fast is always freeing space at 16 cm voxel size in this case.
 
