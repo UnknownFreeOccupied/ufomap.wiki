@@ -33,7 +33,7 @@ Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de
 
 
 # Number of Nodes
-| Dataset         | Voxel size (cm) | UFOMap | OctoMap |
+| Dataset         | Voxel size (cm) | UFOMap      | OctoMap      |
 | --------------- |:---------------:|:-----------:|:------------:|
 | FR-078 tidyup   | 5               | 1 642 113   | 1 369 165    |
 | FR-079 corridor | 5               | 2 823 713   | 1 829 134    |
