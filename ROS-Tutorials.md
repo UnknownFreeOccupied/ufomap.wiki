@@ -148,3 +148,6 @@ int main(int argc, char *argv[])
   return 0;
 }
 ```
+
+# Visualize UFOMap in RViz
+TODO: Upload video showing this
