@@ -135,7 +135,8 @@ void mapCallback(sensor_msgs::PointCloud2::ConstPtr const &msg)
   // Transform point cloud to correct frame, do it in parallel (second param true)
   cloud.transform(transform, true);
 
-  // Integrate point cloud into UFOMap, no max range (third param -1), free space at depth level 1 (fourth param 1)
+  // Integrate point cloud into UFOMap, no max range (third param -1), 
+  // free space at depth level 1 (fourth param 1)
   map.insertPointCloudDiscrete(transform.translation(), cloud, -1, 1);
 }
 
