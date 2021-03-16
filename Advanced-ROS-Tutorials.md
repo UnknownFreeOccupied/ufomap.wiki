@@ -213,7 +213,10 @@ int main(int argc, char *argv[])
   for (int d = 0; d < map_pubs.size(); ++d) {
     std::string final_topic = d == 0 ? "map" : "map_depth_" + std::to_string(d);
     // Advance publisher
-    map_pubs[d] = nh.advertise<ufomap_msgs::UFOMapStamped>(final_topic, 10, boost::bind(&mapConnectCallback, _1, d), ros::SubscriberStatusCallback(), ros::VoidConstPtr());
+    map_pubs[d] = nh.advertise<ufomap_msgs::UFOMapStamped>(final_topic, 10, 
+                                                           boost::bind(&mapConnectCallback, _1, d),
+                                                           ros::SubscriberStatusCallback(), 
+                                                           ros::VoidConstPtr());
   }
 
   // Create a colored UFOMap
