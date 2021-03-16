@@ -28,3 +28,5 @@ Performed on the [cow dataset](https://projects.asl.ethz.ch/datasets/doku.php?id
 | Freiburg campus | 20              | 58.71       | 155.46       |
 | freiburg1_360   | 2               | 15.98       | 42.05        |
 | New College     | 20              | 29.41       | 75.40        |
+
+Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de/projects/datasets/octomap/).
