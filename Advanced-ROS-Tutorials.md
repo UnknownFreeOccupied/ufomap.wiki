@@ -112,7 +112,9 @@ int main(int argc, char *argv[])
   ros::NodeHandle nh;
 
   // Advance publisher. 
-  ros::Publisher map_pub = nh.advertise<ufomap_msgs::UFOMapStamped>("map", 10, &mapConnectCallback, _1, ros::SubscriberStatusCallback(), ros::VoidConstPtr());
+  ros::Publisher map_pub = nh.advertise<ufomap_msgs::UFOMapStamped>("map", 10, &mapConnectCallback, 
+                                                                    ros::SubscriberStatusCallback(), 
+                                                                    ros::VoidConstPtr());
 
   // Create a colored UFOMap
   ufo::map::OccupancyMapColor map(0.1);
