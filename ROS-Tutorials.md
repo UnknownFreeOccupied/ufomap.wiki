@@ -1,3 +1,6 @@
+# Introduction
+Here are examples of how to use UFOMap with ROS. These are not complete examples, it is therefore not possible to run them as is. They are simply to showcase how to do certain things.
+
 # UFOMap publisher
 ```cpp
 // We will publish colored UFOMaps in this tutorial
