@@ -29,6 +29,10 @@ Please find more information in the following wiki-pages:
 ### [Data Repository](https://github.com/UnknownFreeOccupied/ufomap/wiki/Data-Repository)
 ### [API](https://github.com/UnknownFreeOccupied/ufomap/wiki/API)
 
+
+***
+
+
 If you use UFOMap in a scientific publication, please cite the following paper:
 ```
 @article{duberg2020ufomap,
