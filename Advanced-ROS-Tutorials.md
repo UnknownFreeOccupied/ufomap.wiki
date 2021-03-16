@@ -76,6 +76,8 @@ Step by step what we did here:
 3. Insert the axis-aligned bounding box in the UFO to ROS conversion function `ufomap_msgs::ufoToMsg(map, msg->map, updated_aabb, compress, pub_depth)`. The `msg` will now contain information about this axis-aligned bounding box, inside `msg->map.info.bounding_volume.aabbs`, such that the nodes that subscribe to this topic will know what part of the map they should update with this message.
 4. Reset the `min/max change detection`, with the line `map.resetMinMaxChangeDetection();`, such that we can use it again next time we should publish.
 
+Nothing on the subscribe side has to be changed for this to work, since all information is included in the message.
+
 # Publish Full Map to New Subscribers
 If you followed the previous tutorial and now only publish the updated part of the map, you will notice that when nodes subscribe to the map at different times they will not receive the full map. In order to solve this, we have to detect when a new node is subscribing to our map and send the whole map to that node.
 
@@ -161,6 +163,8 @@ int main(int argc, char *argv[])
 Step by step what we did here:
 1. Used the advance ROS publisher constructor, to setup a callback for when a new nodes subscribes to the topic. The line `ros::Publisher map_pub = nh.advertise<ufomap_msgs::UFOMapStamped>("map", 10, &mapConnectCallback, _1, ros::SubscriberStatusCallback(), ros::VoidConstPtr());`
 2. Implemented the `mapConnectCallback` function that publishes the whole map to a single node that subscribes.
+
+Again, nothing on the subscribe side has to be changed for this to work.
 
 Another approach to solving this problem can be to publish the whole map every X seconds; however, when mapping at 5 mm the map will get huge, so this will eventually get slow.
 
