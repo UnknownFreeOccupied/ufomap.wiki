@@ -48,3 +48,7 @@ UFOMap's explicit representation of unknown space means it has more nodes in tot
 | New College     | 20              | 4 157 217   | 2 633 701    |
 
 Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de/projects/datasets/octomap/).
+
+# Exploration
+Using UFOMap for [RH-NBVP exploration](https://github.com/ethz-asl/nbvplanner) significantly increases the exploration performance.
+
