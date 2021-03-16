@@ -9,6 +9,7 @@
 * [Integrate Point Cloud into UFOMap](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#integrate-point-cloud-into-ufomap)
 * [Collision Checking](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#collision-checking)
 * [K-Nearest Neighbor Search](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#k-nearest-neighbor-search)
+* [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#ros-tutorials)
 ### [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials)
 * [Introduction](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#introduction)
 * [UFOMap Publisher](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-publisher)
