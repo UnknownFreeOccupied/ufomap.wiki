@@ -30,3 +30,15 @@ Performed on the [cow dataset](https://projects.asl.ethz.ch/datasets/doku.php?id
 | New College     | 20              | 29.41       | 75.40        |
 
 Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de/projects/datasets/octomap/).
+
+
+# Number of Nodes
+| Dataset         | Voxel size (cm) | UFOMap | OctoMap |
+| --------------- |:---------------:|:-----------:|:------------:|
+| FR-078 tidyup   | 5               | 1 642 113   | 1 369 165    |
+| FR-079 corridor | 5               | 2 823 713   | 1 829 134    |
+| Freiburg campus | 20              | 8 402 193   | 5 515 178    |
+| freiburg1_360   | 2               | 2 161 849   | 1 547 112    |
+| New College     | 20              | 4 157 217   | 2 633 701    |
+
+Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de/projects/datasets/octomap/).
