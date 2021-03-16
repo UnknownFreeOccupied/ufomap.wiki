@@ -50,7 +50,7 @@ Using UFOMap for [RH-NBVP exploration](https://github.com/ethz-asl/nbvplanner) s
 You can read more about [UFOMap in the paper](https://ieeexplore.ieee.org/abstract/document/9158399).
 
 If you use UFOMap in a scientific publication, please cite the following paper:
-```
+```latex
 @article{duberg2020ufomap,
   author={Daniel Duberg and Patric Jensfelt},
   journal={IEEE Robotics and Automation Letters}, 
