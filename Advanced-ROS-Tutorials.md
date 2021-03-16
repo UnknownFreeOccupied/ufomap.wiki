@@ -1,6 +1,8 @@
 # Introduction
 Here are advanced examples of how UFOMap can be used with ROS. Most of the things mentioned here are already implemented in the [UFOMap mapping server](https://github.com/UnknownFreeOccupied/ufomap_ros/tree/master/ufomap_mapping), so by used that you already get all of these benefits.
 
+Again, these are not complete examples. In the examples variables will be accessed in ways it is not possible. This is to reduce the amount of code needed for the examples. When you implemented these things you will probably have classes, so the map will be a class member that you can access from member functions.
+
 # Publish Only Updated Part of Map
 Often only a small portion of the map will be updated at a time. To increase performance and reduce the amount of data that has to be published between nodes, it is possible to define which part of the map should be published.
 
