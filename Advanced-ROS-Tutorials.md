@@ -293,6 +293,8 @@ In this tutorial, we will show how you can write your node such that it supports
 // Create a UFOMap variant
 std::variant<std::monostate, ufo::map::OccupancyMap, ufo::map::OccupancyMapColor> map;
 
+// This function checks if the current map is of correct type and has correct resolution and
+// number of depth levels.
 bool checkMap(std::string const &type, double resolution, ufo::map::DepthType depth_levels)
 {
   return std::visit([&type, resolution, depth_levels](auto &map_l) -> bool {
@@ -305,6 +307,7 @@ bool checkMap(std::string const &type, double resolution, ufo::map::DepthType de
   }, map);
 }
 
+// This function creates the correct type of UFOMap based on the message metadata.
 bool createMap(ufomap_msgs::UFOMapMetaData const &info)
 {
   double occupied_thres = 0.5;
@@ -320,20 +323,23 @@ bool createMap(ufomap_msgs::UFOMapMetaData const &info)
 		                                occupied_thres, free_thres);
     return true;
   }
-
-  // TODO: Should remove VOXEL_COLOR option if none color UFOMap
   return false;
 }
 
 void mapCallback(ufomap_msgs::UFOMapStamped::ConstPtr const& msg)
 {
+  // Check if we have correct map already
   if (!checkMap(msg->map.info.id, msg->map.info.resolution, msg->map.info.depth_levels)) {
+    // Our map was not the same as in msg, create a new
     if (!createMap(msg->map.info)) {
+      // Could not create the type of map specified in msg
       ROS_WARN("Unknown UFOMap type '%s'", msg->map.info.id.c_str());
       return;
     }
   }
 
+  // We can access the map with std::visit.
+  // Here we simply convert the message into our map.
   std::visit([&msg](auto &map_l) {
     if constexpr (!std::is_same_v<std::decay_t<decltype(map_l)>, std::monostate>) {
       // Convert ROS message to UFOMap
