@@ -52,3 +52,20 @@ Performed on the [OctoMap 3D scan dataset](http://ais.informatik.uni-freiburg.de
 # Exploration
 Using UFOMap for [RH-NBVP exploration](https://github.com/ethz-asl/nbvplanner) significantly increases the exploration performance.
 ![Exploration Performance](https://user-images.githubusercontent.com/6604166/111299446-3b941c00-8650-11eb-949d-aaa1dfd07f2e.png)
+
+# Read More in the Paper
+You can read more about [UFOMap in the paper](https://ieeexplore.ieee.org/abstract/document/9158399).
+
+If you use UFOMap in a scientific publication, please cite the following paper:
+```
+@article{duberg2020ufomap,
+  author={Daniel Duberg and Patric Jensfelt},
+  journal={IEEE Robotics and Automation Letters}, 
+  title={UFOMap: An Efficient Probabilistic 3D Mapping Framework That Embraces the Unknown}, 
+  year={2020},
+  volume={5},
+  number={4},
+  pages={6411-6418},
+  doi={10.1109/LRA.2020.3013861}
+}
+```
