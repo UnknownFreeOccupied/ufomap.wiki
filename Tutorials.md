@@ -249,6 +249,26 @@ int main(int argc, char *argv[])
 }
 ```
 
+As you can see, it is very simple checking for collisions using UFOMap. There are other bounding volumes that you can use, such as:
+* Axis-aligned bounding box (AABB)
+  * `ufo::geometry::AABB`
+* Frustum, good for view culling or simulation a camera sensor
+  * `ufo::geometry::Frustum`
+* Line segment
+  * `ufo::geometry::LineSegment`
+* Oriented bounding box (OBB)
+  * `ufo::geometry::OBB`
+* Plane
+  * `ufo::geometry::Plane`
+* Point
+  * `ufo::geometry::Point`
+* Ray
+  * `ufo::geometry::Ray`
+* Sphere
+  * `ufo::geometry::Sphere`
+
+It is also possible to combine multiple of these into a `ufo::geometry::BoundingVolume`.
+
 # K-Nearest Neighbor Search
 
 
