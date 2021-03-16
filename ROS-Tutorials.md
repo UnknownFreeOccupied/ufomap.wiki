@@ -152,5 +152,5 @@ int main(int argc, char *argv[])
 # Visualize UFOMap in RViz
 TODO: Upload video showing this
 
-# General UFOMap usage
+# General UFOMap Usage
 For general UFOMap usage see [Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials).
