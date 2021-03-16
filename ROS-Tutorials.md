@@ -71,7 +71,7 @@ void mapCallback(ufomap_msgs::UFOMapStamped::ConstPtr const& msg)
   // Convert ROS message to UFOMap
   if (ufomap_msgs::msgToUfo(msg->map, map)) {
     // Conversion was successful
-    ROS_INFO("Conversion successful");
+    ROS_INFO("UFOMap conversion successful");
   } else {
     ROS_WARN("UFOMap conversion failed");
   }
