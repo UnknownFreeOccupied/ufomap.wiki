@@ -273,5 +273,3 @@ Step by step what we did here:
 1. Created a vector of X publishers, publisher d publishes the map at depth d.
 2. Check if any node is subscribing to the topic. If there is no node subscribing to the topic we do not publish on that topic.
 3. If there is a node subscribing to the topic we publish on that topic at the corresponding depth.
-
-# 
