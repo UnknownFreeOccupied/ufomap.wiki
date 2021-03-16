@@ -204,6 +204,4 @@ int main(int argc, char *argv[])
 }
 ```
 
-# Finding C
-
-# Simple Path Planning
+# K-Nearest Neighbor Search
