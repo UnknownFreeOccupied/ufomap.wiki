@@ -165,7 +165,8 @@ bool isInCollision(ufo::map::OccupancyMapColor const& map, ufo::geometry::Boundi
                    bool unknown_space = false, ufo::map::DepthType min_depth = 0)
 {
   // Iterate through all leaf nodes that intersects the bounding volume
-  for (auto it = map.beginLeaves(bounding_volume, occupied_space, free_space, unknown_space, false, min_depth), 
+  for (auto it = map.beginLeaves(bounding_volume, occupied_space, 
+                                 free_space, unknown_space, false, min_depth), 
         it_end = map.endLeaves(); it != it_end; ++it) {
     // Is in collision since a leaf node intersects the bounding volume.
     return true;
