@@ -119,9 +119,9 @@ void mapCallback(sensor_msgs::PointCloud2::ConstPtr const &msg)
   try {
     // Lookup transform
     geometry_msgs::TransformStamped tf_trans = tf_buffer_.lookupTransform("map", 
-                                                                              msg->header.frame_id, 
-                                                                              msg->header.stamp, 
-                                                                              ros::Duration(0.1));
+                                                                          msg->header.frame_id, 
+                                                                          msg->header.stamp, 
+                                                                          ros::Duration(0.1));
     // Convert ROS transform to UFO transform
     transform = ufomap_ros::rosToUfo(tf_trans.transform);
   } catch (tf2::TransformException &ex) {
