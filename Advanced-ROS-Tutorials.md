@@ -161,7 +161,7 @@ int main(int argc, char *argv[])
 ```
 
 Step by step what we did here:
-1. Used the advance ROS publisher constructor, to setup a callback for when a new nodes subscribes to the topic. The line `ros::Publisher map_pub = nh.advertise<ufomap_msgs::UFOMapStamped>("map", 10, &mapConnectCallback, _1, ros::SubscriberStatusCallback(), ros::VoidConstPtr());`
+1. Used the advance ROS publisher constructor, to setup a callback for when a new nodes subscribes to the topic. The line `ros::Publisher map_pub = nh.advertise<ufomap_msgs::UFOMapStamped>("map", 10, &mapConnectCallback, ros::SubscriberStatusCallback(), ros::VoidConstPtr());`
 2. Implemented the `mapConnectCallback` function that publishes the whole map to a single node that subscribes.
 
 Again, nothing on the subscribe side has to be changed for this to work.
@@ -170,5 +170,96 @@ Another approach to solving this problem can be to publish the whole map every X
 
 # Publish Multiple Depths
 Mapping at a fine voxel size (2 cm or below) results in a lot of data. In a complete robotics system, different nodes require different map resolutions. It can therefore be beneficial to publish the map at different depths, and only publish at a specific depth if a node subscribes to the topic for that depth.
+
+```cpp
+// We will publish colored UFOMaps in this tutorial
+#include <ufo/map/occupancy_map_color.h>
+// UFOMap ROS msg
+#include <ufomap_msgs/UFOMapStamped.h>
+// To convert between UFO and ROS
+#include <ufomap_msgs/conversions.h>
+#include <ufomap_ros/conversions.h>
+
+#include <ros/ros.h>
+
+// Function that publishes the whole map to new nodes that subscribe to the map.
+// d is the depth of the map we should publish.
+void mapConnectCallback(ros::SingleSubscriberPublisher const &pub, int d) 
+{
+  ufomap_msgs::UFOMapStamped::Ptr msg(new ufomap_msgs::UFOMapStamped);
+  // Convert UFOMap to ROS, with compression and at depth d. You can of course change these.
+  if (ufomap_msgs::ufoToMsg(map, msg->map, true, d)) {
+    // Conversion was successful
+    msg->header.stamp = ros::Time::now();
+    msg->header.frame_id = "map";
+    // Publish the whole map to the specific node that just subscribed
+    pub.publish(msg);
+  }
+}
+
+int main(int argc, char *argv[])
+{
+  ros::init(argc, argv, "ufomap_publisher");
+  ros::NodeHandle nh;
+
+  size_t max_depth_to_pub = 4;
+
+  // Create a number of publishers.
+  std::vector<ros::Publisher> map_pubs(max_depth_to_pub);
+
+  // Construct publishers.
+  for (int d = 0; d < map_pubs.size(); ++d) {
+    std::string final_topic = d == 0 ? "map" : "map_depth_" + std::to_string(d);
+    // Advance publisher
+    map_pubs[d] = nh.advertise<ufomap_msgs::UFOMapStamped>(final_topic, 10, boost::bind(&mapConnectCallback, _1, d), ros::SubscriberStatusCallback(), ros::VoidConstPtr());
+  }
+
+  // Create a colored UFOMap
+  ufo::map::OccupancyMapColor map(0.1);
+
+  // Enable min/max change detection. This allows us to get an 
+  // axis-aligned bounding box of the updated region.
+  map.enableMinMaxChangeDetection(true);
+
+  // If the UFOMap should be compressed using LZ4.
+  // Good if you are sending the UFOMap between computers.
+  bool compress = false;
+
+  ros::Rate rate(10);
+  while (ros::ok()) {
+    // TODO: Integrate data into map
+
+    // Get axis-aligned bounding box of update part of the map.
+    ufo::geometry::AABB updated_aabb(map.minChange(), map.maxChange());
+
+    for (int d = 0; d < map_pubs.size(); ++d) {
+      if (!map_pubs[d] || (0 >= map_pubs[d].getNumSubscribers() && !map_pubs[d].isLatched())) {
+        // This publisher is broken(?) or
+        // There are no subscribers on this topic and the topic is not latched
+        continue;
+      }
+
+      // This is the UFOMap message object.
+      ufomap_msgs::UFOMapStamped::Ptr msg(new ufomap_msgs::UFOMapStamped);
+      // Convert UFOMap to ROS message. Here we add the axis-aligned bounding box,
+      // which tells us what part of the UFOMap we want to publish.
+      if (ufomap_msgs::ufoToMsg(map, msg->map, updated_aabb, compress, d)) {
+        // Conversion was successful
+        msg->header.stamp = ros::Time::now();
+        msg->header.frame_id = "map";
+        map_pubs[d].publish(msg);		        
+      
+        // Reset min/max change detection so we get correct axis-aligned bounding box
+        // next time we publish.
+        map.resetMinMaxChangeDetection();
+      }
+    }
+
+    rate.sleep();
+  }
+
+  return 0;
+}
+```
 
 # 
