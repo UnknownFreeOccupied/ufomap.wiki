@@ -162,7 +162,7 @@ In the video below you can see how to use the UFOMap RViz plugin. Because of the
 [![UFOMap RViz plugin video](https://img.youtube.com/vi/j1oeP1uceic/0.jpg)](https://www.youtube.com/watch?v=j1oeP1uceic)
 
 # Convert Between UFOMap and OctoMap
-TODO
+**TODO**
 
 # General UFOMap Usage
 For general UFOMap usage see [Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials).
