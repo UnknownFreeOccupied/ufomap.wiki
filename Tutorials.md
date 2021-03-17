@@ -365,5 +365,8 @@ As you can see, it is simple to find the closest voxel and distance to a positio
 # Loading UFOMap from File
 **TODO**
 
+# Converting Between UFOMap and OctoMap
+**TODO**
+
 # ROS Tutorials
 Next, you can look at the [ROS-specific tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials) for efficient use of UFOMap with ROS.
