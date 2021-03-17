@@ -11,6 +11,7 @@
 * [K-Nearest Neighbor Search](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#k-nearest-neighbor-search)
 * [Saving UFOMap to File](https://github.com/UnknownFreeOccupied/ufomap/wiki/tutorials#saving-ufomap-to-file)
 * [Loading UFOMap from File](https://github.com/UnknownFreeOccupied/ufomap/wiki/tutorials#loading-ufomap-from-file)
+* [Convert Between UFOMap and OctoMap](https://github.com/UnknownFreeOccupied/ufomap/wiki/tutorials#convert-between-ufomap-and-octomap)
 * [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#ros-tutorials)
 ### [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials)
 * [Introduction](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#introduction)
