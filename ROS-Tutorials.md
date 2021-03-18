@@ -1,6 +1,39 @@
 # Introduction
 Here are examples of how to use UFOMap with ROS. These are not complete examples, it is therefore not possible to run them as is. They are simply to showcase how to do certain things.
 
+# CmakeLists.txt and package.xml
+To use UFOMap in your package you need to add
+```xml
+find_package(ufomap REQUIRED)
+
+target_link_libraries(YOUR_NODE
+  ${catkin_LIBRARIES}
+  UFO::Map
+)
+```
+to your `CMakeLists.txt` and
+```xml
+<build_depend>ufomap</build_depend>
+<run_depend>ufomap</run_depend>
+```
+to your `package.xml`.
+
+If your package also requires `ufomap_msgs` and/or `ufomap_ros` you can add them as standard catkin components
+```xml
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
+  ufomap_msgs
+  ufomap_ros
+)
+```
+to your `CMakeLists.txt` and
+```xml
+<build_depend>ufomap_msgs</build_depend>
+<build_depend>ufomap_ros</build_depend>
+<run_depend>ufomap_msgs</run_depend>
+<run_depend>ufomap_ros</run_depend>
+```
+
 # UFOMap Publisher
 ```cpp
 // We will publish colored UFOMaps in this tutorial
