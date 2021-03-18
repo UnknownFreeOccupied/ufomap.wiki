@@ -33,6 +33,7 @@ to your `CMakeLists.txt` and
 <run_depend>ufomap_msgs</run_depend>
 <run_depend>ufomap_ros</run_depend>
 ```
+to your `package.xml`.
 
 # UFOMap Publisher
 ```cpp
