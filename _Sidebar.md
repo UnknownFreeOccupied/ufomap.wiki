@@ -15,6 +15,7 @@
 * [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/Tutorials#ros-tutorials)
 ### [ROS Tutorials](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials)
 * [Introduction](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#introduction)
+* [CmakeLists.txt and package.xml](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#cmakeliststxt-and-packagexml)
 * [UFOMap Publisher](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-publisher)
 * [UFOMap Subscriber](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#ufomap-subscriber)
 * [Integrate sensor_msgs/PointCloud2](https://github.com/UnknownFreeOccupied/ufomap/wiki/ROS-Tutorials#integrate-sensor_msgspointcloud2)
