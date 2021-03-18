@@ -400,8 +400,6 @@ int main(int argc, char *argv[])
 # Loading UFOMap from File
 ```cpp
 #include <ufo/map/occupancy_map_color.h>
-#include <ufo/geometry/Point.h>
-#include <ufo/geometry/Sphere.h>
 
 int main(int argc, char *argv[])
 {
