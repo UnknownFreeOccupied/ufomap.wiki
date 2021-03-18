@@ -361,10 +361,9 @@ As you can see, it is simple to find the closest voxel and distance to a positio
 
 # Saving UFOMap to File
 ```cpp
-// For non-colored UFOMap
-#include <ufo/map/occupancy_map.h>
-// For colored UFOMap
 #include <ufo/map/occupancy_map_color.h>
+#include <ufo/geometry/Point.h>
+#include <ufo/geometry/Sphere.h>
 
 int main(int argc, char *argv[])
 {
@@ -387,7 +386,7 @@ int main(int argc, char *argv[])
 
   // To save only the part of the map that interesects with a sphere with
   // 1 meter radius at [0, 0, 0]
-  ufo::geometry::Sphere sphere(ufo::math::Vector3(0.0, 0.0, 0.0), 1.0);
+  ufo::geometry::Sphere sphere(ufo::geometry::Point(0.0, 0.0, 0.0), 1.0);
   map.write("1m_center_map.um", sphere);
   // and compressed
   map.write("1m_center_map_compressed.um", sphere, true);
@@ -399,7 +398,25 @@ int main(int argc, char *argv[])
 ```
 
 # Loading UFOMap from File
-**TODO**
+```cpp
+#include <ufo/map/occupancy_map_color.h>
+#include <ufo/geometry/Point.h>
+#include <ufo/geometry/Sphere.h>
+
+int main(int argc, char *argv[])
+{
+  // 10 cm voxel size.
+  double resolution = 0.1;
+
+  // Create a colored UFOMap
+  ufo::map::OccupancyMapColor map(resolution);
+
+  // To save the whole map to file
+  map.read("some_colored_ufomap_file.um");
+
+  return 0;
+}
+```
 
 # Convert Between UFOMap and OctoMap
 **TODO**
