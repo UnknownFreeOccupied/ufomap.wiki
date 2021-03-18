@@ -399,18 +399,45 @@ int main(int argc, char *argv[])
 
 # Loading UFOMap from File
 ```cpp
+#include <ufo/map/occupancy_map.h>
 #include <ufo/map/occupancy_map_color.h>
+
+#include <variant>
 
 int main(int argc, char *argv[])
 {
-  // 10 cm voxel size.
-  double resolution = 0.1;
+  std::string map_type = ufo::map::OccupancyMap::readType("some_ufomap_file.um");
 
-  // Create a colored UFOMap
-  ufo::map::OccupancyMapColor map(resolution);
+  if ("occupancy_map" == map_type) {
+    ufo::map::OccupancyMap map;
+  
+    map.read("some_ufomap_file.um");
+  } else if ("occupancy_map_color" == map_type) {
+    ufo::map::OccupancyMapColor map;
+  
+    map.read("some_ufomap_file.um");
+  }
 
-  // To save the whole map to file
-  map.read("some_colored_ufomap_file.um");
+  //
+  // You can also use std::variant
+  //
+
+  // Create a UFOMap variant
+  // The first is std::monostate so we do not have to initialize it.
+  std::variant<std::monostate, ufo::map::OccupancyMap, ufo::map::OccupancyMapColor> map;
+
+  if ("occupancy_map" == map_type) {
+    map.emplace<ufo::map::OccupancyMap>();
+  } else if ("occupancy_map_color" == map_type) {
+    map.emplace<ufo::map::OccupancyMapColor>();
+  }
+
+  // Use std::visit to read
+  std::visit([](auto &map_l) {
+    if constexpr (!std::is_same_v<std::decay_t<decltype(map_l)>, std::monostate>) {
+      map_l.read("some_ufomap_file.um");
+    }
+  }, map);
 
   return 0;
 }
