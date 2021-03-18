@@ -360,7 +360,43 @@ Again, there are more types of bounding volumes you can use and you can also com
 As you can see, it is simple to find the closest voxel and distance to a position using UFOMap. It is also possible to specify a bounding volume to search inside, which can be useful if you want to discard the floor for example when looking for the closest obstacle.
 
 # Saving UFOMap to File
-**TODO**
+```cpp
+// For non-colored UFOMap
+#include <ufo/map/occupancy_map.h>
+// For colored UFOMap
+#include <ufo/map/occupancy_map_color.h>
+
+int main(int argc, char *argv[])
+{
+  // 10 cm voxel size.
+  double resolution = 0.1;
+
+  // Create a colored UFOMap
+  ufo::map::OccupancyMapColor map(resolution);
+
+  // FILL IN WITH INFORMATION
+
+  // To save the whole map to file
+  map.write("whole_map.um");
+
+  // To save the whole map compressed to file
+  map.write("whole_map_compressed.um", true);
+
+  // To save the whole map compressed down to the third level of the octree
+  map.write("whole_map_compressed_3_level.um", true, 3);
+
+  // To save only the part of the map that interesects with a sphere with
+  // 1 meter radius at [0, 0, 0]
+  ufo::geometry::Sphere sphere(ufo::math::Vector3(0.0, 0.0, 0.0), 1.0);
+  map.write("1m_center_map.um", sphere);
+  // and compressed
+  map.write("1m_center_map_compressed.um", sphere, true);
+  // and only down to second level of the octree
+  map.write("1m_center_map_compressed_2_level.um", sphere, true, 2);
+
+  return 0;
+}
+```
 
 # Loading UFOMap from File
 **TODO**
