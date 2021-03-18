@@ -409,13 +409,9 @@ int main(int argc, char *argv[])
   std::string map_type = ufo::map::OccupancyMap::readType("some_ufomap_file.um");
 
   if ("occupancy_map" == map_type) {
-    ufo::map::OccupancyMap map;
-  
-    map.read("some_ufomap_file.um");
+    ufo::map::OccupancyMap map("some_ufomap_file.um");
   } else if ("occupancy_map_color" == map_type) {
-    ufo::map::OccupancyMapColor map;
-  
-    map.read("some_ufomap_file.um");
+    ufo::map::OccupancyMapColor map("some_ufomap_file.um");
   }
 
   //
@@ -427,17 +423,12 @@ int main(int argc, char *argv[])
   std::variant<std::monostate, ufo::map::OccupancyMap, ufo::map::OccupancyMapColor> map;
 
   if ("occupancy_map" == map_type) {
-    map.emplace<ufo::map::OccupancyMap>();
+    map.emplace<ufo::map::OccupancyMap>("some_ufomap_file.um");
   } else if ("occupancy_map_color" == map_type) {
-    map.emplace<ufo::map::OccupancyMapColor>();
+    map.emplace<ufo::map::OccupancyMapColor>("some_ufomap_file.um");
   }
 
-  // Use std::visit to read
-  std::visit([](auto &map_l) {
-    if constexpr (!std::is_same_v<std::decay_t<decltype(map_l)>, std::monostate>) {
-      map_l.read("some_ufomap_file.um");
-    }
-  }, map);
+  // Use std::visit to access map
 
   return 0;
 }
