@@ -1,5 +1,5 @@
 # Packages
-UFOMap is a single package that can be built as a standalone CMake project or with Catkin for easy integration with [ROS](https://www.ros.org/). It utilizes C++17 and the different execution policies, so a modern C++ compiler is required.
+UFOMap is a single package that can be built as a standalone CMake project or with Catkin for easy [ROS](https://www.ros.org/) integration. It utilizes C++17 and the different execution policies, so a modern C++ compiler is required.
 
 # Dependencies
 There are only two dependencies. If there is a huge desire for these to be optional dependencies, we can make it happen.
