@@ -52,9 +52,8 @@ or
 git clone https://github.com/UnknownFreeOccupied/ufomap.git
 ```
 
-4. Source and compile
+4. Compile and source
 ```bash
-source ../devel/setup.bash
 catkin build
 source ../devel/setup.bash
 ```
