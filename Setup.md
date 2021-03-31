@@ -25,10 +25,9 @@ Installation as a ROS package instruction for Ubuntu 20.04 with GNU C++ compiler
 sudo apt install python3-catkin-tools python3-osrf-pycommon
 mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws
-catkin init
+catkin init # Init Catkin workspace
 catkin config --extend /opt/ros/noetic  # exchange noetic for your ros distro if necessary
 catkin config --cmake-args -DCMAKE_BUILD_TYPE=Release # To enable release mode compiler optimzations
-catkin config --link-devel
 ```
 
 It is assumed that your Catkin workspace is in `~/catkin_ws`.
