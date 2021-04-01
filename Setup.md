@@ -7,6 +7,8 @@ There are only two dependencies. If there is a huge desire for these to be optio
 ### [Threading Building Blocks](https://github.com/oneapi-src/oneTBB)
 Is needed to be able to use the different [execution policies](https://en.cppreference.com/w/cpp/algorithm/execution_policy_tag_t) introduced in C++17.
 
+Intel(R) Threading Building Blocks **2018** is required.
+
 To install it run `sudo apt install libtbb-dev`.
 
 ### [LZ4](https://github.com/lz4/lz4)
