@@ -3,13 +3,13 @@ UFOMap introduced a new fast integrator. This integrator is freeing space at a h
 
 | Method                               | Voxel size (cm) | Time (ms)                                     |
 | ------------------------------------ |:---------------:| ---------------------------------------------:|
-| UFOMap <br> OctoMap                  | 16              | 4.98 ± 1.30 <br> 5.52 ± 1.66                  |
+| UFOMap <br> OctoMap                  | 16              | **4.98 ± 1.30** <br> 5.52 ± 1.66                  |
 |                                      |                 |                                               |
-| UFOMap <br> OctoMap <br> UFOMap fast | 8               | 12.3 ± 7.4 <br> 16.3 ± 10.4 <br> 6.5 ± 2.2    |
+| UFOMap <br> UFOMap fast <br> OctoMap | 8               | **12.3 ± 7.4** <br> **6.5 ± 2.2** <br> 16.3 ± 10.4    |
 |                                      |                 |                                               |
-| UFOMap <br> OctoMap <br> UFOMap fast | 4               | 60.9 ± 44.7 <br> 104.6 ± 82.2 <br> 10.9 ± 4.7 |
+| UFOMap <br> UFOMap fast <br> OctoMap | 4               | **60.9 ± 44.7** <br> **10.9 ± 4.7** <br> 104.6 ± 82.2 |
 |                                      |                 |                                               |
-| UFOMap <br> OctoMap <br> UFOMap fast | 2               | 371 ± 254 <br> 745 ± 548 <br> 28 ± 15         |
+| UFOMap <br> UFOMap fast <br> OctoMap | 2               | **371 ± 254** <br> **28 ± 15** <br> 745 ± 548         |
 
 UFOMap fast is always freeing space at 16 cm voxel size in this case.
 
