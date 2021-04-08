@@ -162,7 +162,7 @@ When operating in partially or fully unknown environments it is important to tak
 
 bool isInCollision(ufo::map::OccupancyMapColor const& map, 
                    ufo::geometry::BoundingVar const& bounding_volume, 
-                   bool occupied_space = true, bool free_space = true,
+                   bool occupied_space = true, bool free_space = false,
                    bool unknown_space = false, ufo::map::DepthType min_depth = 0)
 {
   // Iterate through all leaf nodes that intersects the bounding volume
