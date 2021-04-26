@@ -56,6 +56,7 @@ git clone https://github.com/UnknownFreeOccupied/ufomap.git
 
 4. Compile and source
 ```bash
+rosdep install --from-paths . --ignore-src -r -y
 catkin build
 source ../devel/setup.bash
 ```
