@@ -56,8 +56,11 @@ git clone https://github.com/UnknownFreeOccupied/ufomap.git
 
 4. Compile and source
 ```bash
+# Install all dependencies. Not really needed since we already installed TBB above
 rosdep install --from-paths . --ignore-src -r -y
+# Build your workspace
 catkin build
+# Source your workspace
 source ../devel/setup.bash
 ```
 
