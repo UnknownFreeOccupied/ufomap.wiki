@@ -16,6 +16,15 @@ This is a fast compression algorithm that can be used to compress/decompress UFO
 
 This should be available by default in Ubuntu.
 
+# Using UFOMap in CMake projects
+To use UFOMap for your project, add this to your `CMakeLists.txt`:
+```xml
+find_package(ufomap REQUIRED)
+
+add_executable(example example.cpp)
+target_link_libraries(example UFO::Map)
+```
+
 # Installation
 Installation as a ROS package instruction for Ubuntu 20.04 with GNU C++ compiler version 10.2.0 and ROS Noetic.
 
