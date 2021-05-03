@@ -4,6 +4,7 @@ Please find more information in the following wiki-pages:
 ### [Setup](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup)
 * [Packages](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#packages)
 * [Dependencies](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#dependencies)
+* [Using UFOMap in CMake Projects](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#using-ufomap-in-cmake-projects)
 * [Installation](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#installation)
 * [ROS Integration](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#ros-integration)
 * [Next Step](https://github.com/UnknownFreeOccupied/ufomap/wiki/Setup#next-step)
