@@ -16,7 +16,7 @@ This is a fast compression algorithm that can be used to compress/decompress UFO
 
 This should be available by default in Ubuntu.
 
-# Using UFOMap in CMake projects
+# Using UFOMap in CMake Projects
 To use UFOMap for your project, add this to your `CMakeLists.txt`:
 ```xml
 find_package(ufomap REQUIRED)
