@@ -28,6 +28,8 @@ target_link_libraries(example UFO::Map)
 # Installation
 Installation as a ROS package instruction for Ubuntu 20.04 with GNU C++ compiler version 10.2.0 and ROS Noetic.
 
+**NOTE:** instructions for Ubuntu 18.04 and ROS Melodic can be found in [this discussion page](https://github.com/UnknownFreeOccupied/ufomap/discussions/3#discussioncomment-693355). However, most of the development and testing is done on Ubuntu 20.04 and ROS Noetic.
+
 ### Prerequisites
 1. Make sure you have installed [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu) (`desktop-full` is recommended).
 
